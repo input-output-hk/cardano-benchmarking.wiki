@@ -118,6 +118,54 @@ traceForwardTo:
 
 ### RTView Service Configuration
 
+It's assumed that you created the configuration file `rt-view-config.yaml` for `cardano-rt-view-service`. This configuration is similar to one for the nodes.
+
+Open this file and add `LogBufferBK` and `TraceAcceptorBK` to `setupBackends` section, so:
+
+```
+setupBackends:
+  - KatipBK
+  - LogBufferBK
+  - TraceAcceptorBK
+```
+
+Then map `cardano-rt-view.acceptor` to `LogBufferBK`:
+
+```
+options:
+  mapBackends:
+    cardano-rt-view.acceptor:
+      - LogBufferBK
+      - KatipBK
+```
+
+Technically, `TraceAcceptorBK` receives `LogObject`s via the socket and send them to `cardano-rt-view.acceptor` tracer. Because of this setting in `mapBackends` all these `LogObject`s will be stored to `LogBufferBK`.
+
+Finally, add this new section:
+
+```
+traceAcceptAt:
+  - nodeName: "a"
+    remoteAddr:
+      tag: RemoteSocket
+      contents:
+        - "127.0.0.1"
+        - "2999"
+  - nodeName: "b"
+    remoteAddr:
+      tag: RemoteSocket
+      contents:
+        - "127.0.0.1"
+        - "2998"
+  - nodeName: "c"
+    remoteAddr:
+      tag: RemoteSocket
+      contents:
+        - "127.0.0.1"
+        - "2997"
+```
+
+It means that `cardano-rt-view-service` assumes that there are 3 external `cardano-node` processes that forward their metrics to these sockets: `127.0.0.1:2997`, `127.0.0.1:2998` and `127.0.0.1:2999`. This is exactly how local nodes were configured.
 
 ## Local Running
 
