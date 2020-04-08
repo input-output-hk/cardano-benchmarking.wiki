@@ -48,9 +48,10 @@ setupBackends:
   - TraceForwarderBK
 ```
 
-Then find `mapBackends` section and add `TraceForwarderBK` in corresponding tracers, for example:
+Then find `mapBackends` subsection in `options` section and add `TraceForwarderBK` in corresponding tracers, for example:
 
 ```
+options:
   mapBackends:
     cardano.node.ChainDB.metrics:
       - TraceForwarderBK
