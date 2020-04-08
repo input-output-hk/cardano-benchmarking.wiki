@@ -18,9 +18,21 @@
 
 This is exactly how `cardano-rt-view-service` works. It activates `TraceAcceptorBK` and assumes that there's at least one running `cardano-node` process that activated `TraceForwarderBK` to forward its metrics. When `cardano-rt-view-service` accepts these metrics, it runs a web-server as well, to serve requests from the user's browser and show these metrics on a web-page. If there're many nodes that forward their metrics to the same `cardano-rt-view-service`, it shows these metrics simultaneously.
 
-## Repository
+## Building RTview Service
 
 `cardano-rt-view-service` is a Haskell executable which can be built from [this package](https://github.com/input-output-hk/cardano-benchmarking/tree/master/cardano-rt-view) using `stack`, `cabal` or `nix`.
+
+Example of `stack` command (from the root of repository):
+
+```
+$ stack build
+```
+
+Example of `cabal` command (from the root of repository):
+
+```
+$ cabal new-build all
+```
 
 ## Configuration
 
