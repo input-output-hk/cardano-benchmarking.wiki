@@ -167,7 +167,7 @@ traceAcceptAt:
 
 It means that `cardano-rt-view-service` assumes that there are 3 external `cardano-node` processes that forward their metrics to these sockets: `127.0.0.1:2997`, `127.0.0.1:2998` and `127.0.0.1:2999`. This is exactly how local nodes were configured.
 
-Please note that each item in `traceAcceptAt` section contains `nodeName` field. It contains an arbitrary string that identifies each acceptor (i.e. each node that forwards its metrics to this acceptor). Please make sure that all `nodeName`s are unique.
+Please note that each item in `traceAcceptAt` section contains `nodeName` field. It contains an arbitrary string that identifies each acceptor (i.e. each node that forwards its metrics to this acceptor). Please make sure that all `nodeName`s are unique because `cardano-rt-view-service` creates an area for each node based on its `nodeName`.
 
 ## Local Running
 
