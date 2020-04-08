@@ -182,6 +182,79 @@ It means that `cardano-rt-view-service` assumes that there are 3 external `carda
 
 Please note that each item in `traceAcceptAt` section contains `nodeName` field. It contains an arbitrary string that identifies each acceptor (i.e. each node that forwards its metrics to this acceptor). Please make sure that all `nodeName`s are unique because `cardano-rt-view-service` creates an area for each node based on its `nodeName`.
 
+### Complete Configuration Example
+
+This is an example of complete configuration file `rt-view-config.yaml`:
+
+```
+# global filter; messages must have at least this severity to pass:
+minSeverity: Debug
+
+# global file rotation settings:
+rotation:
+  rpLogLimitBytes: 5000000
+  rpKeepFilesNum:  10
+  rpMaxAgeHours:   24
+
+# these backends are initialized:
+setupBackends:
+  - KatipBK
+  - LogBufferBK
+  - TraceAcceptorBK
+
+# if not indicated otherwise, then messages are passed to these backends:
+defaultBackends:
+  - KatipBK
+
+# here we set up outputs of logging in 'katip':
+setupScribes:
+  - scKind: StdoutSK
+    scName: stdout
+    scFormat: ScText
+    scRotation: null
+  - scKind: FileSK
+    scFormat: ScJson
+    scName: "logs/acceptor.json"
+    scRotation:
+      rpLogLimitBytes: 25000000
+      rpKeepFilesNum:  3
+      rpMaxAgeHours:   24
+
+# if not indicated otherwise, then log output is directed to this:
+defaultScribes:
+  - - StdoutSK
+    - stdout
+  - - FileSK
+    - "logs/acceptor.json"
+
+# more options which can be passed as key-value pairs:
+options:
+  mapBackends:
+    cardano-rt-view.acceptor:
+      - LogBufferBK
+      - KatipBK
+
+traceAcceptAt:
+  - nodeName: "a"
+    remoteAddr:
+      tag: RemoteSocket
+      contents:
+        - "127.0.0.1"
+        - "2999"
+  - nodeName: "b"
+    remoteAddr:
+      tag: RemoteSocket
+      contents:
+        - "127.0.0.1"
+        - "2998"
+  - nodeName: "c"
+    remoteAddr:
+      tag: RemoteSocket
+      contents:
+        - "127.0.0.1"
+        - "2997"
+```
+
 ## Running Locally
 
 `cardano-rt-view-service` can be launched using this command (for example, if it was built using `stack`):
