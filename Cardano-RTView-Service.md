@@ -182,7 +182,7 @@ It means that `cardano-rt-view-service` assumes that there are 3 external `carda
 
 Please note that each item in `traceAcceptAt` section contains `nodeName` field. It contains an arbitrary string that identifies each acceptor (i.e. each node that forwards its metrics to this acceptor). Please make sure that all `nodeName`s are unique because `cardano-rt-view-service` creates an area for each node based on its `nodeName`.
 
-## Local Running
+## Running Locally
 
 `cardano-rt-view-service` can be launched using this command (for example, if it was built using `stack`):
 
