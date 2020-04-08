@@ -1,0 +1,152 @@
+# Cardano RTView Service
+
+`cardano-rt-view-service` receives metrics from one or more `cardano-node` processes and shows them in a web browser.
+
+## Motivation
+
+`cardano-node` executable has `--live-view` mode which activates `TUI` (pseudo-GUI in the terminal) and shows basic information about the node and its current metrics (blockchain, performance, transactions, etc.). But there're two problems:
+
+1. It doesn't work on Windows because of limitation of [brick](http://hackage.haskell.org/package/brick) package.
+2. It's possible to see the metrics from this node only. And if we have a cluster from many nodes running on different machines, we cannot see their metrics in one place.
+
+`cardano-rt-view-service` solves both of these problems:
+
+1. It has an HTML-based GUI which works in any browser on any platform.
+2. It shows the metrics from many `cardano-node` processes simultaneously, even if these nodes are running in different world regions.
+
+## How It Works
+
+`cardano-node` uses `iohk-monitoring-framework` library, and this library provides two plugins: [backend-trace-forwarder](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/plugins/backend-trace-forwarder) and [backend-trace-acceptor](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/plugins/backend-trace-acceptor/). `TraceForwarderBK` allows forwarding node's metrics to an external process using a socket or UNIX pipe. `TraceAcceptorBK` allows accepting these metrics from an external process using a socket or UNIX pipe.
+
+This is exactly how `cardano-rt-view-service` works. It activates `TraceAcceptorBK` and assumes that there's at least one running `cardano-node` process that activated `TraceForwarderBK` to forward its metrics. When `cardano-rt-view-service` accepts these metrics, it runs a web-server as well, to serve requests from the user's browser and show these metrics on a web-page. If there're many nodes that forward their metrics to the same `cardano-rt-view-service`, it shows these metrics simultaneously.
+
+## Repository
+
+`cardano-rt-view-service` is a Haskell executable which can be built from [this package](https://github.com/input-output-hk/cardano-benchmarking/tree/master/cardano-rt-view) using `stack`, `cabal` or `nix`.
+
+## Configuration
+
+### Node Configuration
+
+To activate `TraceForwarderBK` in the `cardano-node` you need to change its configuration file. It's assumed that the local cluster will be used (please see the run commands below), so please go to `cardano-node` and open configuration file `configuration/log-config-0.liveview.yaml`.
+
+Add `TraceForwarderBK` in `setupBackends` section, so it will be:
+
+```
+setupBackends:
+  - KatipBK
+  - TraceForwarderBK
+```
+
+Then find `mapBackends` section and add `TraceForwarderBK` in corresponding tracers, for example:
+
+```
+  mapBackends:
+    cardano.node.ChainDB.metrics:
+      - TraceForwarderBK
+      - EKGViewBK
+      - kind: UserDefinedBK
+        name: LiveViewBackend
+    cardano.node.metrics.Forge:
+      - TraceForwarderBK
+      - EKGViewBK
+    cardano.node.metrics.Mempool:
+      - TraceForwarderBK
+      - EKGViewBK
+    cardano.node.metrics:
+      - TraceForwarderBK
+      - EKGViewBK
+      - kind: UserDefinedBK
+        name: LiveViewBackend
+    cardano.node.peers:
+      - TraceForwarderBK
+      - EKGViewBK
+    cardano.node.BlockFetchDecision.peers:
+      - TraceForwarderBK
+      - EKGViewBK
+      - kind: UserDefinedBK
+        name: LiveViewBackend
+    cardano.node.release:
+      - TraceForwarderBK
+    cardano.node.version:
+      - TraceForwarderBK
+    cardano.node.commit:
+      - TraceForwarderBK
+```
+
+It means that all `LogObject`s that will be sent to these tracers will be forwarded to `cardano-rt-view-service`.
+
+Finally, add this new section:
+
+```
+traceForwardTo:
+  tag: RemoteSocket
+  contents:
+    - "127.0.0.1"
+    - "2997"
+```
+
+It means that `TraceForwarderBK` will forward `LogObject`s to `127.0.0.1:2997` socket.
+
+Repeat these changes in `configuration/log-config-1.liveview.yaml` and `configuration/log-config-2.liveview.yaml` as well, but please make sure you use _different_ ports in `traceForwardTo` sections. For example, `configuration/log-config-0.liveview.yaml` may use these settings:
+
+```
+traceForwardTo:
+  tag: RemoteSocket
+  contents:
+    - "127.0.0.1"
+    - "2997"
+```
+
+`configuration/log-config-1.liveview.yaml` may use these settings:
+
+```
+traceForwardTo:
+  tag: RemoteSocket
+  contents:
+    - "127.0.0.1"
+    - "2998"
+```
+
+and `configuration/log-config-2.liveview.yaml` may use these settings:
+
+```
+traceForwardTo:
+  tag: RemoteSocket
+  contents:
+    - "127.0.0.1"
+    - "2999"
+```
+
+### RTView Service Configuration
+
+
+## Local Running
+
+`cardano-rt-view-service` can be launched using this command (for example, if it was built using `stack`):
+
+```
+$ stack exec -- cardano-rt-view-service --config /full/path/to/rt-view-config.yaml --static /full/path/to/cardano-benchmarking/cardano-rt-view/static/ --port 8024
+```
+
+Please note that `cardano-rt-view-service` must be started **_before_** the nodes. The reason is a network connection: `TraceForwarderBK` on the node's side assumes that `TraceAcceptorBK` is already launched, otherwise the node returns such an error:
+
+```
+cardano-node: TraceForwarderConnectionError "Network.Socket.connect: <socket: 17>: does not exist (Connection refused)"
+```
+
+Use following commands to run the local cluster from scratch:
+
+```
+$ cd cardano-node
+$ rm -rf db/ socket/ configuration/genesis/*
+$ ./scripts/genesis.sh
+$ tmux
+$ ./scripts/shelley-testnet-live.sh
+```
+
+After the nodes will be launched (inside of 3 `tmux` panes) please go to [http://localhost:8024](http://localhost:8024/).
+
+## Technical Details
+
+`cardano-rt-view-service` is using [Threepenny-GUI](https://hackage.haskell.org/package/threepenny-gui) package to implement an HTML-based GUI.
