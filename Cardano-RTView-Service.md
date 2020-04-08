@@ -257,11 +257,17 @@ traceAcceptAt:
 
 ## Running Locally
 
+### Run RTView Service
+
 `cardano-rt-view-service` can be launched using this command (for example, if it was built using `stack`):
 
 ```
 $ stack exec -- cardano-rt-view-service --config /full/path/to/rt-view-config.yaml --static /full/path/to/cardano-benchmarking/cardano-rt-view/static/ --port 8024
 ```
+
+Directory `static` contains CSS files and images. We use [W3.CSS](https://www.w3schools.com/w3css/default.asp) as CSS framework.
+
+### Run Cardano Nodes
 
 Please note that `cardano-rt-view-service` must be started **_before_** the nodes. The reason is a network connection: `TraceForwarderBK` on the node's side assumes that `TraceAcceptorBK` is already launched, otherwise the node returns such an error:
 
