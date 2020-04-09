@@ -38,7 +38,7 @@ $ cabal new-build all
 
 ### Node Configuration
 
-To activate `TraceForwarderBK` in the `cardano-node` you need to change its configuration file. It's assumed that the local cluster will be used (please see the run commands below), so please go to `cardano-node` and open configuration file `configuration/log-config-0.liveview.yaml`.
+To activate `TraceForwarderBK` in the `cardano-node` you need to change its configuration file. It's assumed that the local cluster will be used (please see the run commands below), so please go to `cardano-benchmarking/ext/cardano-node.git` and open configuration file `configuration/defaults/liveview/config-0.yaml`.
 
 Add `TraceForwarderBK` in `setupBackends` section, so it will be:
 
@@ -99,7 +99,7 @@ traceForwardTo:
 
 It means that `TraceForwarderBK` will forward `LogObject`s to `127.0.0.1:2997` socket.
 
-Repeat these changes in `configuration/log-config-1.liveview.yaml` and `configuration/log-config-2.liveview.yaml` as well, but please make sure you use _different_ ports in `traceForwardTo` sections. For example, `configuration/log-config-0.liveview.yaml` may use these settings:
+Repeat these changes in `configuration/defaults/liveview/config-1.yaml` and `configuration/defaults/liveview/config-2.yaml` as well, but please make sure you use _different_ ports in `traceForwardTo` sections. For example, `configuration/defaults/liveview/config-0.yaml` may use these settings:
 
 ```
 traceForwardTo:
@@ -109,7 +109,7 @@ traceForwardTo:
     - "2997"
 ```
 
-`configuration/log-config-1.liveview.yaml` may use these settings:
+`configuration/defaults/liveview/config-1.yaml` may use these settings:
 
 ```
 traceForwardTo:
@@ -119,7 +119,7 @@ traceForwardTo:
     - "2998"
 ```
 
-and `configuration/log-config-2.liveview.yaml` may use these settings:
+and `configuration/defaults/liveview/config-2.yaml` may use these settings:
 
 ```
 traceForwardTo:
@@ -278,9 +278,9 @@ cardano-node: TraceForwarderConnectionError "Network.Socket.connect: <socket: 17
 Use following commands to run the local cluster from scratch:
 
 ```
-$ cd cardano-node
+$ cd cardano-benchmarking/ext/cardano-node.git
 $ rm -rf db/ socket/ configuration/genesis/*
-$ ./scripts/genesis.sh
+$ ./scripts/genesis.sh configuration/genesis/
 $ tmux
 $ ./scripts/shelley-testnet-live.sh
 ```
