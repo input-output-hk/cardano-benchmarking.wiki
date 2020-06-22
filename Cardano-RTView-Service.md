@@ -22,13 +22,13 @@
 It can be shown like this:
 
 ```
-+-------------------+                                          +-------------------------+
-| cardano-node      |                                          | cardano-rt-view-service |
-|   +---------------+---+                          +-----------+-------+                 |
-|   | iohk-monitoring   |                          |   iohk-monitoring |                 |
-|   |                   +--------+        +--------+                   |                 |
-|   |  TraceForwarderBK | SOCKET | -----> | SOCKET | TraceAcceptorBK   |                 |
-+---+-------------------+--------+        +--------+-------------------+-----------------+
++-------------------+                                   +-------------------------+
+| cardano-node      |                                   | cardano-rt-view-service |
+|   +---------------+---+                          +----+--------------+          |
+|   | iohk-monitoring   |                          |   iohk-monitoring |          |
+|   |                   +--------+        +--------+                   |          |
+|   |  TraceForwarderBK | SOCKET | -----> | SOCKET | TraceAcceptorBK   |          |
++---+-------------------+--------+        +--------+-------------------+----------+
 ```
 
 This is exactly how `cardano-rt-view-service` works. It activates `TraceAcceptorBK` and assumes that there's at least one running `cardano-node` process that activated `TraceForwarderBK` to forward its metrics. When `cardano-rt-view-service` accepts these metrics, it runs a web-server as well, to serve requests from the user's browser and show these metrics on a web-page. If many nodes forward their metrics to the same `cardano-rt-view-service`, it shows these metrics simultaneously.
