@@ -55,7 +55,7 @@ $ cabal build all
 
 To activate `TraceForwarderBK` in the `cardano-node`, you need to change its configuration file. It's assumed that the local cluster will be used (please see the run commands below), so please go to `cardano-benchmarking/ext/cardano-node.git` and open configuration file `configuration/defaults/liveview/config-0.yaml`.
 
-Add `TraceForwarderBK` in `setupBackends` section, so it will be:
+Add `TraceForwarderBK` in `setupBackends` section:
 
 ```
 setupBackends:
@@ -164,10 +164,12 @@ options:
   mapBackends:
     cardano-rt-view.acceptor:
       - LogBufferBK
+      - kind: UserDefinedBK
+        name: ErrorBufferBK
       - KatipBK
 ```
 
-Technically, `TraceAcceptorBK` receives `LogObject`s via the socket and send them to `cardano-rt-view.acceptor` tracer. Because of this setting in `mapBackends` all these `LogObject`s will be stored to `LogBufferBK`.
+Technically, `TraceAcceptorBK` receives `LogObject`s via the socket and send them to `cardano-rt-view.acceptor` tracer. Because of this setting in `mapBackends` all these `LogObject`s will be sent to `LogBufferBK` as well as `ErrorBufferBK`. `ErrorBufferBK` is similar to `LogBufferBK` but it stores only Error-messages received from the node.
 
 Finally, add this new section:
 
@@ -193,9 +195,15 @@ traceAcceptAt:
         - "2997"
 ```
 
-It means that `cardano-rt-view-service` assumes that there are 3 external `cardano-node` processes that forward their metrics to these sockets: `127.0.0.1:2997`, `127.0.0.1:2998` and `127.0.0.1:2999`. This is exactly how local nodes were configured.
+It means that `cardano-rt-view-service` assumes that there are 3 external `cardano-node` processes that forward their metrics to these sockets:
 
-Please note that each item in `traceAcceptAt` section contains `nodeName` field. It contains an arbitrary string that identifies each acceptor (i.e. each node that forwards its metrics to this acceptor). Please make sure that all `nodeName`s are unique because `cardano-rt-view-service` creates an area for each node based on its `nodeName`.
+1. `127.0.0.1:2997`
+2. `127.0.0.1:2998`
+3. `127.0.0.1:2999`.
+
+And this is exactly how our local nodes were configured.
+
+Please note that each item in `traceAcceptAt` section contains `nodeName` field. It contains an arbitrary string that identifies each acceptor (i.e. each node that forwards its metrics to this acceptor). Please make sure that all `nodeName`s **must** be unique because `cardano-rt-view-service` creates an area for each node based on its `nodeName`.
 
 ### Complete Configuration Example
 
@@ -242,11 +250,17 @@ defaultScribes:
   - - FileSK
     - "logs/acceptor.json"
 
+# traceAcceptAt:
+#   tag: RemotePipe
+#   contents: "logs/pipe"
+
 # more options which can be passed as key-value pairs:
 options:
   mapBackends:
     cardano-rt-view.acceptor:
       - LogBufferBK
+      - kind: UserDefinedBK
+        name: ErrorBufferBK
       - KatipBK
 
 traceAcceptAt:
@@ -274,21 +288,15 @@ traceAcceptAt:
 
 ### Run RTView Service
 
-`cardano-rt-view-service` can be launched using this command (for example, if it was built using `stack`):
+`cardano-rt-view-service` can be launched using this command (for example, if it was built using `cabal`):
 
 ```
-$ stack exec -- cardano-rt-view-service --config /full/path/to/rt-view-config.yaml --static /full/path/to/cardano-benchmarking/cardano-rt-view/static/ --port 8024
+$ cabal exec -- cardano-rt-view-service --config /full/path/to/rt-view-config.yaml --static /full/path/to/cardano-benchmarking/cardano-rt-view/static/ --port 8024
 ```
 
 Directory `static` contains CSS files and images. We use [W3.CSS](https://www.w3schools.com/w3css/default.asp) as CSS framework.
 
 ### Run Cardano Nodes
-
-Please note that `cardano-rt-view-service` must be started **_before_** the nodes. The reason is a network connection: `TraceForwarderBK` on the node's side assumes that `TraceAcceptorBK` is already launched, otherwise the node returns such an error:
-
-```
-cardano-node: TraceForwarderConnectionError "Network.Socket.connect: <socket: 17>: does not exist (Connection refused)"
-```
 
 Use following commands to run the local cluster from scratch:
 
