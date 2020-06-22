@@ -308,7 +308,7 @@ $ tmux
 $ ./scripts/shelley-testnet-live.sh
 ```
 
-After the nodes are launched (inside of 3 `tmux` panes), please go to [http://localhost:8024](http://localhost:8024/).
+After the nodes are launched (inside of 3 `tmux` panes), please go to [http://localhost:8024](http://localhost:8024/) in your browser.
 
 ## Technical Details
 
