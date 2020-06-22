@@ -302,10 +302,8 @@ Use following commands to run the local cluster from scratch:
 
 ```
 $ cd cardano-benchmarking/ext/cardano-node.git
-$ rm -rf db/ socket/ configuration/genesis/*
-$ ./scripts/genesis.sh configuration/genesis/
-$ tmux
-$ ./scripts/shelley-testnet-live.sh
+$ rm -rf db/ socket/
+$ ./scripts/shelley-testnet-live.sh --force-genesis
 ```
 
 After the nodes are launched (inside of 3 `tmux` panes), please go to [http://localhost:8024](http://localhost:8024/) in your browser.
