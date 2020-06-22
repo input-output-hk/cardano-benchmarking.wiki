@@ -1,4 +1,4 @@
-`cardano-rt-view-service` receives metrics from one or more `cardano-node` processes and shows them in a web browser.
+[`cardano-rt-view-service`](https://github.com/input-output-hk/cardano-benchmarking/tree/master/cardano-rt-view) receives metrics from one or more `cardano-node` processes and shows them in a web browser.
 
 ## Motivation
 
