@@ -11,3 +11,23 @@ Example of `cabal` command (from the root of repository, `cabal`'s version `3.0`
 ```
 $ cabal build all
 ```
+
+## NixOS Notes
+
+If you're building `cardano-rt-view-service` on NixOS, go to `nix-shell` (from the root of repository):
+
+```
+$ nix-shell
+```
+
+Then change file `cabal.project`: remove _all_ text after this line:
+
+```
+---------- 8< -----------
+```
+
+After that build it using `cabal`:
+
+```
+$ cabal build all
+```
