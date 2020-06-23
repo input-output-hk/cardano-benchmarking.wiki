@@ -5,6 +5,6 @@
 * [Running][running]
 
 [motivation]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-motivation
-[building]: https://github.com/myproject/wiki/Technical-documentation
-[configuration]: https://github.com/myproject/wiki/User-manual
-[running]: https://github.com/myproject/wiki/User-manual
+[building]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-building
+[configuration]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-configuration
+[running]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-running
