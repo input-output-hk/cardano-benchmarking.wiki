@@ -1,3 +1,5 @@
+## The Goal
+
 `cardano-node`'s configuration contains an option `ViewMode` which can be set to `LiveView`. `LiveView`-mode activates `TUI` (pseudo-GUI in the terminal) and shows basic information about the running node and its current metrics (blockchain, resources, transactions, etc.). But there're two problems:
 
 1. It doesn't work on Windows because of the limitation of [brick](http://hackage.haskell.org/package/brick) package.
