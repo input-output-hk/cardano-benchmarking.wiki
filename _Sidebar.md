@@ -1,4 +1,4 @@
-# My menu
+# Cardano RTView Service
 * [Home][home]
 * [Technical documentation][techdocs]
 * [User manual][usermanual]
