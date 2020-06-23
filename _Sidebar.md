@@ -1,8 +1,10 @@
 # Cardano RTView Service
-* [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+* [Motivation][motivation]
+* [Building][building]
+* [Configuration][configuration]
+* [Running][running]
 
-[home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
+[motivation]: https://github.com/myproject/wiki/Home
+[building]: https://github.com/myproject/wiki/Technical-documentation
+[configuration]: https://github.com/myproject/wiki/User-manual
+[running]: https://github.com/myproject/wiki/User-manual
