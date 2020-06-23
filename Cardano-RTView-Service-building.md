@@ -20,7 +20,7 @@ If you're building `cardano-rt-view-service` on NixOS, go to `nix-shell` (from t
 $ nix-shell
 ```
 
-Then change file `cabal.project`: remove _all_ text after this line:
+Then change the file `cabal.project`: remove _all_ text after this line:
 
 ```
 ---------- 8< -----------
