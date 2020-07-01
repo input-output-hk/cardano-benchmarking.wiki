@@ -107,4 +107,4 @@ Please note that `Cardano_RTview-x86_64.AppImage` doesn't install `cardano-rt-vi
 ./cardano-rt-view-service --port 8024 --config rt-view.yaml --static static
 ```
 
-It means that if you run `Cardano_RTview-x86_64.AppImage` again, it will ask you the same questions before launching.
+It means that if you run `Cardano_RTview-x86_64.AppImage` again, it will ask you the same questions (about the nodes, ports, etc.) before launching.
