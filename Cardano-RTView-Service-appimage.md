@@ -75,6 +75,8 @@ Indicate the port base to listen for connections (1024 - 65535): 2997
 
 It means that the port `2997` is the _first_ one, i.e. for the first node (in our example is `node-a`). So nodes `node-b` and `node-c` will be connected via ports `2998` and `2999` correspondingly.
 
+**IMPORTANT**: please make sure your nodes are correctly configured as well. In this example, three nodes should forward their metrics to `localhost:2997`, `localhost:2998` and `localhost:2999` correspondingly. Please read about [Node Configuration](https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-configuration#node-configuration) for more details. 
+
 ## Run
 
 After that `cardano-rt-view-service` will be started:
