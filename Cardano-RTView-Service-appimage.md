@@ -1,4 +1,4 @@
-It's possible to skip building `cardano-rt-view-service` from the source code on Linux. Instead, you can use [AppImage](https://appimage.org/) package.
+If you use Linux, it's possible to skip building `cardano-rt-view-service` [from the source code](https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-building) and use [AppImage](https://appimage.org/) package instead.
 
 ## Download and Launch
 
