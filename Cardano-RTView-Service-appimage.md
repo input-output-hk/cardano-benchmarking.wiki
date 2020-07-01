@@ -67,6 +67,16 @@ There are two ways of how the nodes can be connected with `cardano-rt-view-servi
 
 UNIX pipes can be used for connection if the nodes are launched locally (on the same physical machine where `cardano-rt-view-service` is launched). Networking sockets are useful if the nodes are launched on different machines (for example, on AWS-instances).
 
+If you set `P`, the next question is about the directory for pipe files:
+
+```
+Indicate the location for the pipes: /tmp/rtview-sockets
+```
+
+Default directory is `/tmp/rtview-sockets`. In this example, it will contain three pipe files `node-a`, `node-b` and `node-c`.
+
+**IMPORTANT**: please make sure your nodes are correctly configured as well. In this example, three nodes should forward their metrics to `/tmp/rtview-sockets/node-a`, `/tmp/rtview-sockets/node-b` and `/tmp/rtview-sockets/node-c` correspondingly. Please read about [Node Configuration](https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-configuration#node-configuration) for more details. 
+
 If you set `S`, the next question is about ports:
 
 ```
