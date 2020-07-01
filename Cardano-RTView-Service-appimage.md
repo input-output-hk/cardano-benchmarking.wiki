@@ -84,3 +84,5 @@ Starting RTview on http://localhost:8024
 Listening on http://127.0.0.1:8024
 [cardano-rt-view:Notice:4] [2020-07-01 07:05:34.94 UTC] Starting service; hit CTRL-C to terminate...
 ```
+
+Service UI is available on [localhost:8024](http://localhost:8024).
