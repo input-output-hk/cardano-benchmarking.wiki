@@ -14,7 +14,7 @@ Now it's possible to run it. If you use some leading Linux distribution (like De
 $ ./Cardano_RTview-x86_64.AppImage
 ```
 
-But if you use NixOS, you should install `appimage-run` program using:
+But if you use NixOS, you should install `appimage-run` program first:
 
 ```
 $ nix-env -iA nixos.appimage-run
