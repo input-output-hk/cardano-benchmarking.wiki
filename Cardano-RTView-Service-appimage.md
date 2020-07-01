@@ -98,3 +98,13 @@ Listening on http://127.0.0.1:8024
 ```
 
 Service UI is available on [localhost:8024](http://localhost:8024).
+
+### Next Launches
+
+Please note that `Cardano_RTview-x86_64.AppImage` doesn't install `cardano-rt-view-service` executable on your machine, it just launches it. You can see its process like this:
+
+```
+./cardano-rt-view-service --port 8024 --config rt-view.yaml --static static
+```
+
+It means that if you run `Cardano_RTview-x86_64.AppImage` again, it will ask you the same questions before launching.
