@@ -1,6 +1,6 @@
 It's possible to skip building `cardano-rt-view-service` from the source code on Linux. Instead, you can use [AppImage](https://appimage.org/) package.
 
-## Download and Run
+## Download and Launch
 
 Download `Cardano_RTview-x86_64.AppImage` file from [Releases](https://github.com/input-output-hk/cardano-benchmarking/releases/) page. Then make the file executable:
 
@@ -44,7 +44,43 @@ The second question is about nodes' names. If you set up 3 nodes:
 
 ```
 Name the nodes (list of 3):  node-a node-b node-c
-node names: node-a node-b node-c
 ```
 
 Each node should have a unique name. Default ones are `node-a`, `node-b` and `node-c`.
+
+### Web Service Port
+
+The next question is about the port for the web service:
+
+```
+Indicate the port for the web service (1024 - 65535): 8024
+```
+
+If you set `8024`, the service UI will be available on [localhost:8024](http://localhost:8024).
+
+### Nodes Connection
+
+There are two ways of how the nodes can be connected with `cardano-rt-view-service`:
+
+1. using UNIX pipes (default option),
+2. using networking sockets. 
+
+UNIX pipes can be used for connection if the nodes are launched locally (on the same physical machine where `cardano-rt-view-service` is launched). Networking sockets are useful if the nodes are launched on different machines (for example, on AWS-instances).
+
+If you set `S`, the next question is about ports:
+
+```
+Indicate the port base to listen for connections (1024 - 65535): 2997
+```
+
+It means that the port `2997` is the _first_ one, i.e. for the first node (in our example is `node-a`). So nodes `node-b` and `node-c` will be connected via ports `2998` and `2999` correspondingly.
+
+## Run
+
+After that `cardano-rt-view-service` will be started:
+
+```
+Starting RTview on http://localhost:8024
+Listening on http://127.0.0.1:8024
+[cardano-rt-view:Notice:4] [2020-07-01 07:05:34.94 UTC] Starting service; hit CTRL-C to terminate...
+```
