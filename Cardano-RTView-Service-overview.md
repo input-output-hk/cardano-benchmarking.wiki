@@ -1,14 +1,16 @@
-## The Goal
+## Overview
 
-`cardano-node`'s configuration contains an option `ViewMode` which can be set to `LiveView`. `LiveView`-mode activates `TUI` (pseudo-GUI in the terminal) and shows basic information about the running node and its current metrics (blockchain, resources, transactions, etc.). But there're two problems:
+`cardano-rt-view-service` shows the node's metrics:
 
-1. It doesn't work on Windows because of the limitation of [brick](http://hackage.haskell.org/package/brick) package.
-2. It's possible to see the metrics from this node only. And if we have a cluster from many nodes running on different machines, we cannot see their metrics in one place.
+1. in a HTML-based GUI which works in any browser on any platform
+2. can arrange metrics from many `cardano-node` processes in a grid view
 
-`cardano-rt-view-service` solves both of these problems:
+### panel view
+![](rtview-panel.png)
 
-1. It has an HTML-based GUI which works in any browser on any platform.
-2. It shows the metrics from many `cardano-node` processes simultaneously, even if these nodes are running in different world regions.
+### grid view
+![](rtview-grid.png)
+
 
 ## How It Works
 
