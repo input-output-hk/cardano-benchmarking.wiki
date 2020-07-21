@@ -1,5 +1,5 @@
 
-## Building instructions
+## Build instructions
 
 [[BuildingOnUnix]] (Linux, Mac OSX)
 
