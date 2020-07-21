@@ -54,7 +54,7 @@ and the "lib" directory:
 libdir='/c/mingw/msys64/usr/local/lib'
 ```
 
-7) build the project and all dependencies using `stack`
+## Build the project and all dependencies using `stack`
 
 ```
 stack build --extra-include-dirs=/usr/local/libsodium-win64/include --extra-lib-dirs=/usr/local/libsodium-win64/lib
