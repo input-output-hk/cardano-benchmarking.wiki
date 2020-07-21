@@ -1,1 +1,7 @@
-Welcome to the cardano-benchmarking wiki!
+
+## Building instructions
+
+[[BuildingOnUnix]]
+
+[[BuildingOnWindows]]
+
