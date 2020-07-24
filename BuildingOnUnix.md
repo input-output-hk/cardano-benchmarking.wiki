@@ -1,7 +1,5 @@
 # Building _cardano-benchmarking_ on Unix (Linux, macOS)
 
-**WORK IN PROGRESS**
-
 ## Pre-requisites
 
 Please install the following packages:
@@ -34,7 +32,9 @@ $ stack build
 
 If you don't have `cabal-install` package - please install it first. In most Linux distributions it has exactly this name - `cabal-install`. On macOS, you can [install it](https://formulae.brew.sh/formula/cabal-install) using `brew`.
 
-Then:
+Please make sure that `cabal-install`'s version is `3.0.0.0` or higher!
+
+Then do:
 
 ```
 $ cd cardano-benchmarking/
@@ -52,7 +52,7 @@ $ cd cardano-benchmarking/
 $ nix-shell
 ```
 
-**IMPORTANT**: After nix-shell environment will be prepared, open [cabal.project](https://github.com/input-output-hk/cardano-benchmarking/blob/master/cabal.project) file and remove all lines _below_ this one:
+**IMPORTANT**: After `nix-shell` environment will be prepared, open [cabal.project](https://github.com/input-output-hk/cardano-benchmarking/blob/master/cabal.project) file and remove all lines _below_ this one:
 
 ```
 ---------- 8< -----------
@@ -60,7 +60,7 @@ $ nix-shell
 
 In this case, `cabal-install` won't try to clone dependencies by itself.
 
-Then:
+Then do:
 
 ```
 $ cabal build all
