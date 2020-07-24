@@ -25,7 +25,7 @@ Then:
 
 ```
 $ cd cardano-benchmarking/
-$ stack build
+$ stack build --copy-bins
 ```
 
 ## Building using cabal
@@ -38,7 +38,7 @@ Then do:
 
 ```
 $ cd cardano-benchmarking/
-$ cabal build all
+$ cabal build all --install-method=copy --installdir=./bin
 ```
 
 ## Building using nix
