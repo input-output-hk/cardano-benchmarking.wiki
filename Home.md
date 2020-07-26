@@ -1,7 +1,7 @@
 
 ## Build instructions
 
-[[BuildingOnUnix]] (Linux, Mac OSX)
+[[BuildingOnUnix]] (Linux, macOS)
 
 [[BuildingOnWindows]]
 
