@@ -28,6 +28,8 @@ $ cd cardano-benchmarking/
 $ stack build --copy-bins
 ```
 
+Executables will be copied to `./bin` directory.
+
 ## Building using cabal
 
 If you don't have `cabal-install` package - please install it first. In most Linux distributions it has exactly this name - `cabal-install`. On macOS, you can [install it](https://formulae.brew.sh/formula/cabal-install) using `brew`.
