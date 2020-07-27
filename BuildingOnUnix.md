@@ -18,6 +18,7 @@ $ git clone https://github.com/input-output-hk/cardano-benchmarking.git
 Update the submodules for the first time:
 
 ```
+$ cd cardano-benchmarking/
 $ git submodule update --init
 ```
 
@@ -30,7 +31,6 @@ If you don't have `Haskell Tool Stack` - please [install it](https://docs.haskel
 Then:
 
 ```
-$ cd cardano-benchmarking/
 $ stack build --copy-bins
 ```
 
@@ -45,8 +45,7 @@ Please make sure that `cabal-install`'s version is `3.0.0.0` or higher!
 Then do:
 
 ```
-$ cd cardano-benchmarking/
-$ cabal build all --install-method=copy --installdir=./bin
+$ cabal build all
 ```
 
 ## Building using nix
@@ -58,7 +57,6 @@ The following instructions are related to `nix` tool, which can be used both on 
 Build it with `--nix` flag:
 
 ```
-$ cd cardano-benchmarking/
 $ stack --nix build --copy-bins
 ```
 
@@ -67,7 +65,6 @@ $ stack --nix build --copy-bins
 Go to the `nix-shell`:
 
 ```
-$ cd cardano-benchmarking/
 $ nix-shell
 ```
 
