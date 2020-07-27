@@ -15,6 +15,12 @@ Clone the repository:
 $ git clone https://github.com/input-output-hk/cardano-benchmarking.git
 ```
 
+Update the submodules for the first time:
+
+```
+$ git submodule update --init
+```
+
 Please note that `cardano-benchmarking` is a Haskell project, so it's possible to build it on Unix systems using _different_ tools.
 
 ## Building using stack
