@@ -81,9 +81,3 @@ Then do:
 ```
 $ cabal build all
 ```
-
-### nix build
-
-TO BE CONTINUED
-
- 
