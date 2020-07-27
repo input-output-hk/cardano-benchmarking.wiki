@@ -47,6 +47,15 @@ $ cabal build all --install-method=copy --installdir=./bin
 
 The following instructions are related to `nix` tool, which can be used both on [NixOS](https://nixos.org/) or any other Linux distribution. Please [install it](https://nixos.org/guides/install-nix.html) first. It's possible to install `nix` on macOS as well.
 
+### stack with nix
+
+Build it with `--nix` flag:
+
+```
+$ cd cardano-benchmarking/
+$ stack --nix build --copy-bins
+```
+
 ### cabal in nix-shell
 
 Go to the `nix-shell`:
