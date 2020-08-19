@@ -16,6 +16,14 @@ Example of `cabal` command (from the root of repository, `cabal`'s version `3.0`
 $ cabal build all
 ```
 
+## Building as a static binary
+
+This is a required step in preparation of the [AppImage](https://github.com/input-output-hk/cardano-benchmarking/blob/master/cardano-rt-view/AppImage.md):
+
+```
+$ nix build -L -f static.nix cardano-rt-view.components.exes.cardano-rt-view-service
+```
+
 ## NixOS Notes
 
 If you're building `cardano-rt-view-service` on NixOS, go to `nix-shell` (from the root of repository):
