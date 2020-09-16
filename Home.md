@@ -6,6 +6,10 @@ Downloads of latest pre-built packages:
 * [macOS zip](https://hydra.iohk.io/job/Cardano/cardano-benchmarking/cardano-rt-view-service-darwin-release/latest/download/1)
 * [Windows zip](https://hydra.iohk.io/job/Cardano/cardano-benchmarking/cardano-rt-view-service-win64-release/latest/download/1)
 
+On _macOS_: extract the files from the zip and run this command on them to prepare them for execution:
+
+   `xattr -r -d com.apple.quarantine cardano-rt-view-service-*-darwin/*`
+
 On _macOS_ and _Windows_: after downloading and extraction, run the contained executable which will guide through the setup process of _RTview_.
 
 On _Linux_: make the file *.AppImage executable with
