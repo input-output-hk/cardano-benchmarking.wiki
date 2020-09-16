@@ -10,6 +10,17 @@ setupBackends:
   - TraceForwarderBK
 ```
 
+Also, add the `TraceForwarderBK` to the `defaultBackends` section:
+
+```
+defaultBackends:
+  - KatipBK
+  - TraceForwarderBK
+```
+
+This forwards all messages to the `TraceForwarderBK` which filters out messages with severity < `Error`. Enabling this show errors in the _RTview_ interface.
+
+
 Then find `mapBackends` subsection in `options` section and add `TraceForwarderBK` in corresponding tracers, for example:
 
 ```
@@ -20,10 +31,7 @@ options:
       - EKGViewBK
       - kind: UserDefinedBK
         name: LiveViewBackend
-    cardano.node.metrics.Forge:
-      - TraceForwarderBK
-      - EKGViewBK
-    cardano.node.metrics.Mempool:
+    cardano.node.Forge.metrics:
       - TraceForwarderBK
       - EKGViewBK
     cardano.node.metrics:
@@ -41,15 +49,18 @@ options:
         name: LiveViewBackend
     cardano.node.release:
       - TraceForwarderBK
+      - KatipBK
     cardano.node.version:
       - TraceForwarderBK
+      - KatipBK
     cardano.node.commit:
       - TraceForwarderBK
+      - KatipBK
 ```
 
 It means that all `LogObject`s that are sent to these tracers will be forwarded to `cardano-rt-view-service`.
 
-Finally, add this new section:
+If you choose to forward metrics to a network socket, add this new section:
 
 ```
 traceForwardTo:
@@ -59,39 +70,29 @@ traceForwardTo:
     - "2997"
 ```
 
-It means that `TraceForwarderBK` will forward `LogObject`s to `127.0.0.1:2997` socket.
-
-Repeat these changes in `configuration/defaults/liveview/config-1.yaml` and `configuration/defaults/liveview/config-2.yaml` as well, but please make sure you use _different_ ports in `traceForwardTo` sections. For example, `configuration/defaults/liveview/config-0.yaml` may use these settings:
+Or, if you choose to forward metrics via a "pipe" on the local host (_Linux_, _macOS_):
 
 ```
 traceForwardTo:
-  tag: RemoteSocket
-  contents:
-    - "127.0.0.1"
-    - "2997"
+  tag: RemotePipe
+  contents:"logs/sockets/pipe-1"
 ```
 
-`configuration/defaults/liveview/config-1.yaml` may use these settings:
+for _Windows_ named pipes:
 
 ```
 traceForwardTo:
-  tag: RemoteSocket
-  contents:
-    - "127.0.0.1"
-    - "2998"
+  tag: RemotePipe
+  contents:"\\\\.\\pipe\\pipe-1"
 ```
 
-and `configuration/defaults/liveview/config-2.yaml` may use these settings:
+Adapt port or pipe names accordingly to the node's configuration. Every node is connecting to a different port/pipe on _RTview_ service.
 
-```
-traceForwardTo:
-  tag: RemoteSocket
-  contents:
-    - "127.0.0.1"
-    - "2999"
-```
+## RTview Service Configuration
 
-## RTView Service Configuration
+_RTview_ when launched will guide through the setup of its configuration.
+
+This description is for reference only:
 
 It's assumed that you created the configuration file `rt-view-config.yaml` for `cardano-rt-view-service`. This configuration is similar to one for the nodes.
 
