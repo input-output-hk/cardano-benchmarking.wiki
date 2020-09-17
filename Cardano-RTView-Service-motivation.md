@@ -1,6 +1,6 @@
 ## RTView: Real-Time View for Nodes
 
-RTView is a service that displays `cardano-node`'s metrics in real-time. RTView is not a part of the node itself - it is a separate process that receives metrics from the nodes and displays them.
+RTView is a service that displays `cardano-node`'s metrics in real-time. RTView is not a part of the node itself - it is a _separate_ process that receives metrics from the nodes and displays them.
 
 RTView key features:
 
