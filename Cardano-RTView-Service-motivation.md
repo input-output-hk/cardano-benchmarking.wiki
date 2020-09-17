@@ -1,22 +1,12 @@
-## LiveView: Pros and Cons
+## RTView: Real-Time View for Nodes
 
-It is possible to run `cardano-node` in `LiveView` mode: just set `ViewMode` configuration field to `LiveView` instead of `SimpleView`. In this case, `cardano-node` starts a TUI (Textual User Interface) right in the terminal. This TUI displays different node's metrics in real-time: node's information, blockchain data, consumed resources, etc.
+RTView is a service that displays `cardano-node`'s metrics in real-time. RTView is not a part of the node itself - it is a separate process that receives metrics from the nodes and displays them.
 
-Unfortunately, `LiveView` has two fundamental limitations:
-
-1. No Windows: TUI implementation depends on `brick` Haskell package, which works on Unix only.
-2. Single node: TUI is a part of the node itself, displaying metrics from this node only.
-
-## RTView: LiveView Alternative
-
-RTView (from "Real-Time View") is a service that displays node's metrics in real-time, similarly to `LiveView`. The main difference is that RTView is not a part of the node itself - it is a separate process that receives metrics from the nodes and displays them.
-
-Because of that, RTView solves `LiveView`'s limitations:
+RTView key features:
 
 1. Cross-platform: `RTView` has pre-built packages for Linux, Windows, and macOS.
 2. Multiple nodes: `RTView` can receive metrics from any number of nodes, even if they are working on different physical machines.
-
-Moreover, `RTView` provides web-based UI, which is more fully-featured than textual UI: it provides live charts and interactive tooltips. Additionally, if `RTView` runs on the machine with an opened web-port, nodes' metrics can be viewed on another machine, including mobile devices.
+3. Web-based UI: it provides live charts and interactive tooltips. Additionally, if `RTView` runs on the machine with an opened web-port, nodes' metrics can be viewed on another machine, including a mobile device.
 
 ## How It Works
 
