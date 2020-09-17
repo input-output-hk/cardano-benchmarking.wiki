@@ -3,15 +3,15 @@
 * [[BuildingOnUnix]]
 
 ### Cardano RTView Service
-* [Overview][overview]
 * [Motivation][motivation]
+* [Overview][overview]
 * [Building][building]
 * [Configuration][configuration]
 * [Running][running]
 * [AppImage][appimage]
 
-[overview]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-overview
 [motivation]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-motivation
+[overview]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-overview
 [building]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-building
 [configuration]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-configuration
 [running]: https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-running
