@@ -6,7 +6,7 @@ RTView key features:
 
 1. Cross-platform: `RTView` has pre-built packages for Linux, Windows, and macOS.
 2. Multiple nodes: `RTView` can receive metrics from any number of nodes, even if they are working on different physical machines.
-3. Web-based UI: it provides live charts and interactive tooltips. Additionally, if `RTView` runs on the machine with an opened web-port, nodes' metrics can be viewed on another machine, including a mobile device.
+3. Web-based UI: it provides configurable sections, live charts, and interactive tooltips. Additionally, if `RTView` runs on the machine with an opened web-port, nodes' metrics can be viewed on another machine, including a mobile device.
 
 ## How It Works
 
