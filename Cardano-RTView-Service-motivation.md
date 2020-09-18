@@ -8,6 +8,14 @@ RTView key features:
 2. Multiple nodes: `RTView` can receive metrics from any number of nodes, even if they are working on different physical machines.
 3. Web-based UI: it provides configurable sections, live charts, and interactive tooltips. Additionally, if `RTView` runs on the machine with an opened web-port, nodes' metrics can be viewed on another machine, including a mobile device.
 
+## How It Looks Like
+
+### Panel View
+![](rtview-panel.png)
+
+### Grid View
+![](rtview-grid.png)
+
 ## How It Works
 
 The node can transmit its metrics to an external process, and in this case, `RTView` is this process: it receives the node's metrics as a binary data and displays them on a web-page. It can be schematically shown like this:
