@@ -1,10 +1,10 @@
-# RTView Set Up Guide
+# RTView Set-Up Guide
 
-This document provides step-by-step instructions how to set up RTView service.
+This guide provides step-by-step instructions on how to set up RTView service.
 
 ## Overview
 
-First, please read [this article](https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-motivation). It will give you a common understanding what is `RTView` (please see below for techical details).
+First, please read [this article](https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-motivation). It will give you a common understanding of what is `RTView` (please see below for technical details).
 
 ## Download
 
@@ -50,7 +50,7 @@ This `*.AppImage` file will be launched later.
 
 ## Cardano Node Configuration
 
-It is assumed that you already have local instance of `cardano-node`, and at least one process will be started to send its metrics to `RTView`. Of course, you can start as many `cardano-node` processes as you want.
+It is assumed that you already have a local instance of `cardano-node`, and at least one process will be started to send its metrics to `RTView`. Of course, you can start as many `cardano-node` processes as you want.
 
 Now open your configuration file for `cardano-node` and make the following changes.
 
@@ -111,17 +111,17 @@ traceForwardTo:
 
 All messages forwarded by this node will be sent to `http://127.0.0.1:2997` socket (please make sure you specify non-privileged port).
 
-These settings in `traceForwardTo` section are important during `RTView` configuration, please see below.
+These settings in `traceForwardTo` section are necessary during `RTView` configuration. Please see below.
 
 ## Run
 
-Now you are ready to run `RTView`. Depending on platform you choosed, launch `cardano-rt-view-service` executable or `*.AppImage`.
+Now you are ready to run `RTView`. Depending on the platform you chose, launch `cardano-rt-view-service` executable or `*.AppImage`.
 
-At this point, interactive dialog will be started, to guide you through the setup process.
+At this point, an interactive dialog will be started to guide you through the setup process.
 
 ### Windows Encoding Note
 
-On Windows, after run you may see such an error:
+On Windows, after run, you may see such an error:
 
 ```
 cardano-rt-view-service.exe: <stdout>: commitAndReleaseBuffer: invalid argument (invalid character)
@@ -137,7 +137,7 @@ The first question is:
 How many nodes will you connect (1 - 99, default is 3):
 ```
 
-Please input the number of `cardano-node` processes that should forward their metrics to `RTView`. Press "Enter" key if you want to use default value.
+Please input the number of `cardano-node` processes that should forward their metrics to `RTView`. Press the "Enter" key if you want to use default value.
 
 The next question is:
 
@@ -145,7 +145,7 @@ The next question is:
 "Input the names of the nodes (default are "node-1", "node-2", "node-3"):
 ```
 
-From `RTView`'s point of view, each external process that forwards its metrics to `RTView`, should be identified by unique name. You can use any name you want (please note that name does not include spaces).
+From `RTView`'s point of view, each external process that forwards its metrics to `RTView`, should be identified by a unique name. You can use any name you want (please note that name does not include spaces).
 
 The next question is:
 
@@ -161,7 +161,7 @@ The next question is:
 Connections shall be made via pipes (P, default way) or networking sockets (S)?
 ```
 
-Please choose the way how the nodes should be connected to `RTView`. If you choosed `P`, you will be asked about the directory when pipes will be created:
+Please choose the way how the nodes should be connected to `RTView`. If you chose `P`, you will be asked about the directory when pipes will be created:
 
 ```
 Ok, pipes will be used. Indicate the directory for them, default is "/tmp/rt-view-pipes":
@@ -173,7 +173,7 @@ But if you choosed `S`, you will be asked about the base port:
 Ok, sockets will be used. Indicate the port base to listen for connections (1024 - 65535, default is 3000):
 ```
 
-The base port will be used for the first node that forward its metrics to `RTView`. For example, if you will launch three `cardano-node` processes that will forward their metrics to the network sockets, this is how they will be connected to `RTView`:
+The base port will be used for the first node that forwards its metrics to `RTView`. For example, if you will launch three `cardano-node` processes that will forward their metrics to the network sockets, this is how they will be connected to `RTView`:
 
 1. first node -> `http://127.0.0.1:3000`
 1. second node -> `http://127.0.0.1:3001`
@@ -187,33 +187,33 @@ The last question is:
 "Indicate the directory with static content for the web service, default is "static":
 ```
 
-Since `RTView` displays nodes' metrics on the web-page, it's using static web content (CSS styles, JS, images). By default it's `static` directory that included in the package you've downloaded.
+Since `RTView` displays nodes' metrics on the web-page, it's using static web content (CSS styles, JS, images). By default, it's `static` directory that is included in the package you've downloaded.
 
-After that `RTView` will be launched, and you can open `http://127.0.0.1:8024` (if you choosed default web-port) and see the web-page.
+After that, `RTView` will be launched, and you can open `http://127.0.0.1:8024` (if you chose default web-port) and see the web-page.
 
 ## Saved Configuration
 
-Once you answered all the questions, `RTView` automatically saved its configuration created from your answers. So, if you run `RTView` again, it will asked you:
+Once you answered all the questions, `RTView` automatically saved its configuration created from your answers. So, if you run `RTView` again, it will ask you:
 
 ```
 Saved configuration file is found. Do you want to use it? <Y/N>
 ```
 
-If you enter `Y`, saved configuration will be used, otherwise you will enter into configuration dialog again.
+If you enter `Y`, the saved configuration will be used. Otherwise, you will enter into configuration dialog again.
 
 ## GUI Overview
 
-`RTView` generates web-page that displays the metrics received from the node(s).
+`RTView` generates a web-page that displays the metrics received from the node(s).
 
-There are two view modes: Pane mode and Grid mode. Pane mode shows all the metrics received from particular node inside a panel (with tabs). Grid mode displays the table where columns correspond to nodes and rows correspond to metrics. Pane mode is more compact, but Grid mode is more useful when you want to compare the same metric(s) received from different nodes: they will be shown side-by-side.
+There are two view modes: Pane mode and Grid mode. Pane mode shows all the metrics received from a particular node inside a panel (with tabs). Grid mode displays the table where columns correspond to nodes and rows correspond to metrics. Pane mode is more compact, but Grid mode is more useful when you want to compare the same metric(s) received from different nodes: they will be shown side-by-side.
 
-Please note that it is possible to show only the nodes you want to see the metric from. Additionally, in Grid mode, you can show/hide particular metric(s).
+Please note that it is possible to show only the nodes you want to see the metric from. Additionally, in Grid mode, you can show/hide a particular metric(s).
 
 ## Technical Details: Short Example
 
 Let's investigate where displayed metrics come from.
 
-Both Pane mode and Grid node contains the field `Node version`, for example, `1.19.1`. This value was traces by the node [here](https://github.com/input-output-hk/cardano-node/blob/4a8be018cc141023c688fd351e1eeea073f4bf18/cardano-node/src/Cardano/Node/Run.hs#L389). And because of your node's configuration contains this line:
+Both Pane mode and Grid node contain the field `Node version`, for example, `1.19.1`. This value was traces by the node [here](https://github.com/input-output-hk/cardano-node/blob/4a8be018cc141023c688fd351e1eeea073f4bf18/cardano-node/src/Cardano/Node/Run.hs#L389). And because of your node's configuration contains this line:
 
 ```
 cardano.node.version:
