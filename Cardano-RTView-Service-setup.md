@@ -8,7 +8,7 @@ First, please read [this article](https://github.com/input-output-hk/cardano-ben
 
 ## Download
 
-Please download the latest pre-built packages [here](https://github.com/input-output-hk/cardano-benchmarking/releases/tag/v1.19.1). There are 3 packages: for Linux, Windows and macOS.
+Please download the latest pre-built packages [here](https://github.com/input-output-hk/cardano-benchmarking/releases/). There are 3 packages: for Linux, Windows and macOS.
 
 ### macOS Preparation
 
