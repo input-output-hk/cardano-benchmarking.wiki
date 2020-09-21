@@ -1,12 +1,12 @@
 ## RTView: Real-Time View for Nodes
 
-RTView is a service that displays `cardano-node`'s metrics in real-time. RTView is not a part of the node itself - it is a _separate_ process that receives metrics from the nodes and displays them.
+RTView is a service that displays `cardano-node`'s metrics in real-time in a web browser. RTView runs in a _separate_ process and receives metrics from multiple nodes via network socket or local "pipe".
 
 RTView key features:
 
 1. Cross-platform: `RTView` has pre-built packages for Linux, Windows, and macOS.
-2. Multiple nodes: `RTView` can receive metrics from any number of nodes, even if they are working on different physical machines.
-3. Web-based UI: it provides configurable sections, live charts, and interactive tooltips. Additionally, if `RTView` runs on the machine with an opened web-port, nodes' metrics can be viewed on another machine, including a mobile device.
+2. Multiple nodes: `RTView` can receive metrics from multiple nodes, even if they are running on different physical machines.
+3. Web-based UI: provides configurable sections, live charts, and interactive tooltips. Additionally, if `RTView` runs behind a configured and secured web server it can be accessed by mobile devices.
 
 ## How It Looks Like
 
@@ -18,7 +18,7 @@ RTView key features:
 
 ## How It Works
 
-The node can transmit its metrics to an external process, and in this case, `RTView` is this process: it receives the node's metrics as a binary data and displays them on a web-page. It can be schematically shown like this:
+The node is configured to forward its metrics to `RTView` which receives them and displays them on a web-page. It can be schematically shown like this:
 
 ```
 +===============================+    +==============================+
@@ -36,8 +36,6 @@ The node can transmit its metrics to an external process, and in this case, `RTV
 
 ## User Workflow
 
-1. Downloading: user gets `RTView` pre-built package for the required platform.
-2. Node(s) configuration: user tweaks configuration files for existing node(s).
-3. Run: user runs `RTView` executable and goes through an interactive dialog to configure `RTView`.
-
-After that, `RTView` will be launched and the web-page will be available on the selected port.
+1. User downloads `RTView` pre-built package for his platform (either Windows, macOS or Linux).
+2. User's nodes need proper configuration to forward metrics to `RTView`.
+3. On startup of `RTView`, it goes through an interactive dialog to configure `RTView`.
