@@ -37,5 +37,5 @@ The node is configured to forward its metrics to `RTView` which receives them an
 ## User Workflow
 
 1. User downloads `RTView` pre-built package for his platform (either Windows, macOS or Linux).
-2. User's nodes need proper configuration to forward metrics to `RTView`.
+2. User's nodes need proper configuration to forward metrics to `RTView` (see [wiki:Configuration](https://github.com/input-output-hk/cardano-benchmarking/wiki/Cardano-RTView-Service-configuration))
 3. On startup of `RTView`, it goes through an interactive dialog to configure `RTView`.
