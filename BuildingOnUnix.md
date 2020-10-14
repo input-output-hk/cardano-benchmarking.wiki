@@ -25,18 +25,6 @@ $ git submodule update --init
 
 Please note that `cardano-benchmarking` is a Haskell project, so it's possible to build it on Unix systems using _different_ tools.
 
-## Building using stack
-
-If you don't have `Haskell Tool Stack` - please [install it](https://docs.haskellstack.org/en/stable/install_and_upgrade/#installupgrade) first.
-
-Then:
-
-```
-$ stack build --copy-bins
-```
-
-Executables will be copied to `./bin` directory.
-
 ## Building using cabal
 
 If you don't have `cabal-install` package - please install it first. In most Linux distributions it has exactly this name - `cabal-install`. On macOS, you can [install it](https://formulae.brew.sh/formula/cabal-install) using `brew`.
